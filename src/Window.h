@@ -31,9 +31,11 @@ namespace EasyWindow
 
     void setFullscreen(bool enabled);
     void setResizable(bool resizable);
+    void setMinimized(bool enabled);
 
     bool isFullscreen();
     bool isResizable();
+    bool isMinimized();
 
     int getWidth();
     int getHeight();

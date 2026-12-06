@@ -7,9 +7,11 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # Vulkan-Bibliothek (LunarG SDK) finden
 find_package(Vulkan REQUIRED)
 
-# 1. GLFW zuerst lokal (MSYS2) suchen, sonst per FetchContent laden
-find_package(glfw3 3.4 QUIET)
-if(NOT glfw3_FOUND)
+if(NOT MSVC)
+    find_package(glfw3 3.4 QUIET)
+endif()
+
+if(NOT TARGET glfw)
     include(FetchContent)
     set(GLFW_BUILD_DOCS OFF CACHE BOOL "" FORCE)
     set(GLFW_BUILD_TESTS OFF CACHE BOOL "" FORCE)
